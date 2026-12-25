@@ -68,6 +68,7 @@
 
 
 
+
 node {
     def appDir = '/var/www/nextjs-app'
 
@@ -113,7 +114,7 @@ node {
 
             npm run build
 
-            echo "Step 5: Starting or restarting application"
+            echo "Step 5: Starting or restarting PM2"
 
             if pm2 describe nextjs-app > /dev/null 2>&1; then
                 pm2 restart nextjs-app --update-env
@@ -125,16 +126,19 @@ node {
 
             pm2 save
 
-            echo "Step 7: Checking application health"
+            echo "Step 7: Checking application"
 
             count=0
 
             until curl -fsS http://localhost:3000 > /dev/null; do
-                count=$((count + 1))
 
-                if [ "$count" -ge 15 ]; then
-                    echo "Application failed to respond"
+                count=\\$((count + 1))
+
+                if [ \\$count -ge 15 ]; then
+                    echo "Application failed to start"
+
                     pm2 logs nextjs-app --lines 50 --nostream
+
                     exit 1
                 fi
 

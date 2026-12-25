@@ -112,12 +112,42 @@ export default function Home() {
                 The best learning happens when students feel curious, supported, and ready to try. From the classroom to the playground, there&apos;s always something new to discover at Sawan.
               </p>
               <a className="text-link" href="#contact">Come see for yourself <span aria-hidden="true">→</span></a>
-              <div className="campus-photo-strip" aria-label="A glimpse of school life">
-                <div className="strip-photo strip-photo-one" role="img" aria-label="Students collaborating in class" />
-                <div className="strip-photo strip-photo-two" role="img" aria-label="School campus in the sunshine" />
-                <div className="strip-photo strip-photo-three" role="img" aria-label="Students enjoying outdoor activities" />
-                <span>Little moments. Big possibilities.</span>
+            </div>
+          </div>
+          <div className="page-width gallery">
+            <div className="gallery-heading">
+              <div>
+                <p className="eyebrow"><span /> AROUND OUR CAMPUS</p>
+                <h3>Take a look <em>around.</em></h3>
               </div>
+              <p>Scroll to explore <span aria-hidden="true">→</span></p>
+            </div>
+            <div className="gallery-track" aria-label="School places photo gallery" tabIndex={0}>
+              <article className="gallery-card">
+                <div className="gallery-photo gallery-classroom" role="img" aria-label="Students learning together in a classroom" />
+                <h4>Our classrooms</h4>
+                <p>Curiosity begins here</p>
+              </article>
+              <article className="gallery-card">
+                <div className="gallery-photo gallery-library" role="img" aria-label="A welcoming school library with books" />
+                <h4>School library</h4>
+                <p>Stories open new worlds</p>
+              </article>
+              <article className="gallery-card">
+                <div className="gallery-photo gallery-playground" role="img" aria-label="Children playing outdoors at school" />
+                <h4>Playground</h4>
+                <p>Room to move and play</p>
+              </article>
+              <article className="gallery-card">
+                <div className="gallery-photo gallery-science" role="img" aria-label="Students exploring a science activity" />
+                <h4>Learning in action</h4>
+                <p>Questions lead to discovery</p>
+              </article>
+              <article className="gallery-card">
+                <div className="gallery-photo gallery-campus" role="img" aria-label="A bright school building and campus" />
+                <h4>Our campus</h4>
+                <p>A place to grow together</p>
+              </article>
             </div>
           </div>
         </section>

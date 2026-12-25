@@ -122,7 +122,7 @@ export default function Home() {
               </div>
               <p>Scroll to explore <span aria-hidden="true">→</span></p>
             </div>
-            <div className="gallery-track" aria-label="School places photo gallery" tabIndex={0}>
+            <div className="gallery-track" role="region" aria-label="School places photo gallery" tabIndex={0}>
               <article className="gallery-card">
                 <div className="gallery-photo gallery-classroom" role="img" aria-label="Students learning together in a classroom" />
                 <h4>Our classrooms</h4>

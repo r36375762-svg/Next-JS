@@ -1,32 +1,67 @@
+
 node {
     def appDir = '/var/www/nextjs-app'
 
-    stage('Clean Workspace'){
+    stage('Clean Workspace') {
         echo 'Cleaning Jenkins Workspace'
         deleteDir()
     }
 
-    stage('Clone Repo'){
-        echo 'Cloning the repo'
+    stage('Clone Repo') {
+        echo 'Cloning GitHub repository'
+
         git(
             branch: 'main',
             url: 'https://github.com/r36375762-svg/Next-JS'
         )
     }
 
-    stage('Deploy to EC2'){
-        echo 'Deploying to EC2'
+    stage('Deploy to EC2') {
+        echo 'Deploying Next.js application to EC2'
+
         sh """
+            set -e
+
+            echo "Creating application directory"
+
             sudo mkdir -p ${appDir}
             sudo chown -R jenkins:jenkins ${appDir}
 
-            rsync -av --delete --exclude='.git' --exclude='node_modules' ./ ${appDir}
+            echo "Copying project files"
+
+            rsync -av --delete \
+                --exclude='.git' \
+                --exclude='node_modules' \
+                ./ ${appDir}/
 
             cd ${appDir}
-            sudo npm install
-            sudo npm run build
-            sudo fuser -k 3000/tcp || true
-            npm run start
+
+            echo "Installing dependencies"
+
+            npm install
+
+            echo "Building Next.js application"
+
+            npm run build
+
+            echo "Stopping previous PM2 application"
+
+            pm2 delete nextjs-app || true
+
+            echo "Starting Next.js application"
+
+            pm2 start npm --name nextjs-app -- start
+
+            pm2 save
+
+            echo "Checking application"
+
+            sleep 5
+            pm2 status
+
+            curl -f http://localhost:3000
+
+            echo "Deployment completed successfully"
         """
     }
 }

@@ -565,6 +565,33 @@ a {
   font-weight: 400;
 }
 
+.facility-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.facility-links a {
+  padding: 8px 10px;
+  border: 1px solid #d5d9d1;
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 600;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.facility-links a:hover,
+.facility-links a:focus-visible {
+  border-color: var(--green);
+  background: #fff;
+}
+
+.facility-links a span {
+  margin-left: 5px;
+  color: #b28a47;
+}
+
 .gallery-heading > p {
   margin: 0 0 5px;
   color: #69756e;
@@ -634,6 +661,10 @@ a {
 
 .gallery-classroom {
   background-image: url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80");
+}
+
+.gallery-computer {
+  background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80");
 }
 
 .gallery-library {

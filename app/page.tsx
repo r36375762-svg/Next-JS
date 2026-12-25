@@ -119,29 +119,39 @@ export default function Home() {
               <div>
                 <p className="eyebrow"><span /> AROUND OUR CAMPUS</p>
                 <h3>Take a look <em>around.</em></h3>
+                <nav className="facility-links" aria-label="School facilities">
+                  <a href="#computer-lab">Computer Lab <span aria-hidden="true">↗</span></a>
+                  <a href="#science-lab">Science Lab <span aria-hidden="true">↗</span></a>
+                  <a href="#library">Library <span aria-hidden="true">↗</span></a>
+                </nav>
               </div>
               <p>Scroll to explore <span aria-hidden="true">→</span></p>
             </div>
             <div className="gallery-track" role="region" aria-label="School places photo gallery" tabIndex={0}>
+              <article className="gallery-card" id="computer-lab">
+                <div className="gallery-photo gallery-computer" role="img" aria-label="Students working together with computers" />
+                <h4>Computer Lab</h4>
+                <p>Building digital confidence</p>
+              </article>
+              <article className="gallery-card" id="science-lab">
+                <div className="gallery-photo gallery-science" role="img" aria-label="Students exploring a science activity" />
+                <h4>Science Lab</h4>
+                <p>Questions lead to discovery</p>
+              </article>
+              <article className="gallery-card" id="library">
+                <div className="gallery-photo gallery-library" role="img" aria-label="A welcoming school library with books" />
+                <h4>Library</h4>
+                <p>Stories open new worlds</p>
+              </article>
               <article className="gallery-card">
                 <div className="gallery-photo gallery-classroom" role="img" aria-label="Students learning together in a classroom" />
                 <h4>Our classrooms</h4>
                 <p>Curiosity begins here</p>
               </article>
               <article className="gallery-card">
-                <div className="gallery-photo gallery-library" role="img" aria-label="A welcoming school library with books" />
-                <h4>School library</h4>
-                <p>Stories open new worlds</p>
-              </article>
-              <article className="gallery-card">
                 <div className="gallery-photo gallery-playground" role="img" aria-label="Children playing outdoors at school" />
                 <h4>Playground</h4>
                 <p>Room to move and play</p>
-              </article>
-              <article className="gallery-card">
-                <div className="gallery-photo gallery-science" role="img" aria-label="Students exploring a science activity" />
-                <h4>Learning in action</h4>
-                <p>Questions lead to discovery</p>
               </article>
               <article className="gallery-card">
                 <div className="gallery-photo gallery-campus" role="img" aria-label="A bright school building and campus" />

@@ -1,103 +1,166 @@
-import Image from "next/image";
+const highlights = [
+  {
+    number: "01",
+    title: "Learn with purpose",
+    text: "A thoughtful curriculum that builds strong foundations and a lifelong love of learning.",
+  },
+  {
+    number: "02",
+    title: "Grow with confidence",
+    text: "A supportive environment where every student is encouraged to find their voice.",
+  },
+  {
+    number: "03",
+    title: "Go further, together",
+    text: "Sports, creativity, and community help students discover what they can achieve.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Farzeen {" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/me.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      <div className="topline">
+        <div className="page-width topline-inner">
+          <span>Learning today. Leading tomorrow.</span>
+          <a href="#contact">Admissions open · Get in touch <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+
+      <header className="site-header">
+        <div className="page-width header-inner">
+          <a className="brand" href="#home" aria-label="Sawan Senior Secondary School home">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 4 43 14.5v19L24 44 5 33.5v-19L24 4Z" fill="currentColor" />
+                <path d="m14 29 10-16 10 16M18 24h12M18 32h12" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span className="brand-name">
+              <strong>Sawan</strong>
+              <span>Senior Secondary School</span>
+            </span>
+          </a>
+          <nav className="main-nav" aria-label="Main navigation">
+            <a className="nav-active" href="#home">Home</a>
+            <a href="#about">About us</a>
+            <a href="#learning">Learning</a>
+            <a href="#campus">Campus life</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a className="header-cta" href="#contact">Enquire now <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero" id="home" aria-label="Welcome to Sawan Senior Secondary School">
+          <div className="hero-slides" aria-hidden="true">
+            <div className="hero-slide hero-slide-one" />
+            <div className="hero-slide hero-slide-two" />
+            <div className="hero-slide hero-slide-three" />
+          </div>
+          <div className="hero-shade" />
+          <div className="page-width hero-content">
+            <p className="eyebrow eyebrow-light"><span /> SAWAN SR. SEC. SCHOOL · HARYAL</p>
+            <h1>Big dreams<br />start <em>right here.</em></h1>
+            <p className="hero-copy">
+              A place to discover your strengths, find your people, and build a bright future — one day at a time.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-gold" href="#about">Discover our school <span aria-hidden="true">→</span></a>
+              <a className="hero-link" href="#learning"><span className="play-icon" aria-hidden="true">▶</span> Explore learning</a>
+            </div>
+          </div>
+          <div className="hero-caption"><span className="caption-line" /> A community where every student belongs</div>
+          <div className="hero-index"><strong>01</strong><span /> 03</div>
+          <a className="scroll-cue" href="#about"><span /> Scroll to explore</a>
+        </section>
+
+        <section className="welcome-section" id="about">
+          <div className="page-width welcome-grid">
+            <div className="welcome-intro">
+              <p className="eyebrow"><span /> WELCOME TO SAWAN</p>
+              <h2>More than a school.<br />A place to <em>belong.</em></h2>
+            </div>
+            <div className="welcome-copy">
+              <p>
+                At Sawan Senior Secondary School, Haryal, we believe every young mind deserves the chance to shine. We bring caring teachers, meaningful learning, and a close-knit community together so students can grow into their fullest selves.
+              </p>
+              <a className="text-link" href="#learning">Get to know us <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div className="page-width highlight-grid" id="learning">
+            {highlights.map((item) => (
+              <article className="highlight-card" key={item.number}>
+                <span className="highlight-number">{item.number}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <span className="card-arrow" aria-hidden="true">↗</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="campus-section" id="campus">
+          <div className="page-width campus-grid">
+            <div className="campus-image" role="img" aria-label="Students learning and sharing ideas together">
+              <span className="image-note"><span className="note-dot" /> LIFE AT SAWAN</span>
+            </div>
+            <div className="campus-copy">
+              <p className="eyebrow"><span /> LEARN. PLAY. THRIVE.</p>
+              <h2>Room to explore.<br />Support to <em>soar.</em></h2>
+              <p className="campus-description">
+                The best learning happens when students feel curious, supported, and ready to try. From the classroom to the playground, there&apos;s always something new to discover at Sawan.
+              </p>
+              <a className="text-link" href="#contact">Come see for yourself <span aria-hidden="true">→</span></a>
+              <div className="campus-photo-strip" aria-label="A glimpse of school life">
+                <div className="strip-photo strip-photo-one" role="img" aria-label="Students collaborating in class" />
+                <div className="strip-photo strip-photo-two" role="img" aria-label="School campus in the sunshine" />
+                <div className="strip-photo strip-photo-three" role="img" aria-label="Students enjoying outdoor activities" />
+                <span>Little moments. Big possibilities.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-band" id="contact">
+          <div className="page-width contact-inner">
+            <div>
+              <p className="eyebrow eyebrow-light"><span /> YOUR NEXT CHAPTER STARTS HERE</p>
+              <h2>Let&apos;s make great things <em>happen.</em></h2>
+            </div>
+            <a className="button button-light" href="mailto:hello@sawanschool.edu.in">Talk to our school <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      <footer className="site-footer">
+        <div className="page-width footer-main">
+          <a className="brand footer-brand" href="#home" aria-label="Sawan Senior Secondary School home">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 4 43 14.5v19L24 44 5 33.5v-19L24 4Z" fill="currentColor" />
+                <path d="m14 29 10-16 10 16M18 24h12M18 32h12" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span className="brand-name">
+              <strong>Sawan</strong>
+              <span>Senior Secondary School</span>
+            </span>
+          </a>
+          <p className="footer-note">Curious minds. Kind hearts.<br />A brighter tomorrow.</p>
+          <div className="footer-links">
+            <a href="#about">About</a>
+            <a href="#learning">Learning</a>
+            <a href="#campus">Campus life</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <a className="back-top" href="#home">Back to top ↑</a>
+        </div>
+        <div className="page-width footer-bottom">
+          <span>© {new Date().getFullYear()} Sawan Senior Secondary School, Haryal.</span>
+          <span>Made for bright futures.</span>
+        </div>
       </footer>
-    </div>
+    </>
   );
 }
